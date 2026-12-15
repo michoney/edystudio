@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>罗森小屋 · 富士山下的雨夜</title><link rel="stylesheet" href="style.css"><style>
+#return{position:fixed;right:32px;top:62px;z-index:12;display:flex;gap:16px;align-items:center;background:#0a1925db;padding:9px 13px;border:1px solid #c2eded40;border-radius:6px;font:12px system-ui}
+#return a{color:#def5fa;text-decoration:none}#return a:hover{color:#95ebf5;text-decoration:underline}.bare #return{display:none}
+@media(max-width:640px){#return{right:12px;top:12px;gap:10px;padding:8px 10px;font-size:11px}#status{display:none}header{top:47px}#return a:first-child{font-size:11px}}
+@media(max-height:620px){header{display:none}#controls{max-height:calc(100dvh - 74px);overflow:auto;bottom:10px}#return{top:10px}#status{display:none}}
+</style></head><body><nav id="return"><a href="../../../models.html#lawson-fuji">← 3D Models</a><a href="../">▶ 短片</a></nav>
+<canvas id="scene" aria-label="罗森小屋三维场景"></canvas>
+<header><span class="eyebrow">KAWAGUCHIKO / A LITTLE WORLD</span><h1>富士山下，<br>一盏不熄的灯。</h1><p>罗森小屋 · 可交互的街角</p></header>
+<aside id="controls"><div class="panel-head"><span>这一刻</span><button id="collapse" aria-expanded="true" aria-controls="settings">收起</button></div><div id="settings">
+<label>画质 <select id="quality"><option value="low" selected>低 · 省显存 / 30 FPS</option><option value="medium">中 · 柔和辉光</option><option value="high">高 · 更清晰</option></select></label><div id="gpu" aria-label="实际图形处理器">检测 GPU…</div>
+<label>天色 <output id="timeLabel">雨夜</output><input id="time" type="range" min="0" max="1" step="0.005" value="0.87"></label>
+<label>雨量 <output id="rainLabel">细雨</output><input id="rain" type="range" min="0" max="1" step="0.01" value="0.55"></label>
+<div class="views" role="group" aria-label="选择机位"><button data-view="classic" class="active">经典</button><button data-view="front">街对面</button><button data-view="low">低机位</button><button data-view="shop">橱窗</button><button data-view="aerial">俯瞰</button><button data-view="free">自由</button></div>
+<div class="actions"><button id="orbit" aria-pressed="false">自动环绕</button><button id="bloom" aria-pressed="false">灯光辉映</button><button id="shot">保存画面</button></div></div></aside>
+<div id="hint">拖动转视角 · 滚轮推拉 · 1–6 切机位 · H 隐藏界面</div><div id="status">正在点亮街角…</div><div id="load"><span>LAWSON</span><p>正在搭建一个小小的世界</p></div>
+<script src="js/math.js"></script><script src="js/gl.js"></script><script src="js/geom.js"></script><script src="js/shaders.js"></script><script src="js/world.js"></script><script src="js/main.js"></script><script>
+if (matchMedia('(max-width:640px), (max-height:620px)').matches && !document.getElementById('settings').hidden) {
+  document.getElementById('collapse').click();
+}
+</script></body></html>
