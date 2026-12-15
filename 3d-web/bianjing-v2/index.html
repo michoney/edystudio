@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>清明上河图 · 汴京八镜 — Eight Views of Bianjing | Edy.AI.Studio</title>
+<meta name="description" content="一部 2 分 14 秒的微缩汴京游记。沿汴河穿过虹桥，走进面摊、彩灯铺与茶亭。八段场景可分别选看。">
+<meta name="theme-color" content="#0b1414">
+<meta property="og:image" content="poster.jpg">
+<link rel="stylesheet" href="film.css">
+<script defer src="vendor/hls.light.min.js"></script>
+<script defer src="film.js"></script>
+</head>
+<body>
+<main>
+  <nav><a href="../../models.html#bianjing-v2"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M17 10H3m6-6-6 6 6 6"/></svg> 返回 3D Models</a><a class="studio" href="../../">Edy.AI.Studio</a></nav>
+  <header>
+    <div><p class="eyebrow" lang="en">Eight Views of Bianjing</p><h1>清明上河图<span> · </span>汴京八镜</h1></div>
+    <p class="data">V2 <i></i> 1080p <i></i> 25 fps <i></i> 02:14 <i></i> 无声</p>
+  </header>
+  <div class="gallery">
+    <section class="left" aria-label="影片">
+      <div class="screen" id="screen">
+        <video id="film" playsinline muted controls preload="none" poster="poster.jpg" aria-label="清明上河图 · 汴京八镜，完整版，无声"></video>
+        <button class="curtain" id="play" type="button" aria-label="播放完整版">
+          <img class="poster" src="poster.jpg" alt="" fetchpriority="high" width="1920" height="1080">
+          <span><svg width="30" height="30" viewBox="0 0 30 30" fill="currentColor" aria-hidden="true"><path d="M9 4.9a1 1 0 0 1 1.5-.9l16 10a1.2 1.2 0 0 1 0 2l-16 10A1 1 0 0 1 9 25.1z"/></svg></span>
+        </button>
+        <div id="wait" role="status" hidden>正在载入影片…</div>
+        <div id="fault" hidden><p role="alert">暂时无法载入影片</p><button type="button" id="retry">重新加载</button></div>
+        <noscript><style>.curtain{display:none}</style><a href="media/film.m3u8">播放影片</a></noscript>
+      </div>
+      <div class="caption"><p><span id="number">01</span> <strong id="title">虹桥环绕</strong></p><span lang="en" id="en">Rainbow Bridge</span></div>
+    </section>
+    <aside aria-label="选看八镜">
+      <div class="rail"><h2>选看八镜</h2><span>CHAPTERS</span></div>
+      <div id="chapters">
+        <button type="button" data-t="0" data-en="Rainbow Bridge" aria-current="true"><img src="stills/scene-1.jpg" width="320" height="180" alt=""><b>虹桥环绕</b><time datetime="PT0S">00:00</time></button>
+        <button type="button" data-t="50" data-en="Under the Bridge"><img src="stills/scene-2.jpg" width="320" height="180" alt=""><b>贴水穿桥</b><time datetime="PT50S">00:50</time></button>
+        <button type="button" data-t="62" data-en="At the Oar"><img src="stills/scene-3.jpg" width="320" height="180" alt=""><b>船尾划桨</b><time datetime="PT62S">01:02</time></button>
+        <button type="button" data-t="74" data-en="Market Street"><img src="stills/scene-4.jpg" width="320" height="180" alt=""><b>长街低飞</b><time datetime="PT74S">01:14</time></button>
+        <button type="button" data-t="86" data-en="Noodle Stall"><img src="stills/scene-5.jpg" width="320" height="180" alt=""><b>桥头面摊</b><time datetime="PT86S">01:26</time></button>
+        <button type="button" data-t="98" data-en="Lantern Shop"><img src="stills/scene-6.jpg" width="320" height="180" alt=""><b>超公子彩灯</b><time datetime="PT98S">01:38</time></button>
+        <button type="button" data-t="110" data-en="Above the City"><img src="stills/scene-7.jpg" width="320" height="180" alt=""><b>穿城俯瞰</b><time datetime="PT110S">01:50</time></button>
+        <button type="button" data-t="122" data-en="Tea by the River"><img src="stills/scene-8.jpg" width="320" height="180" alt=""><b>凉亭品茶</b><time datetime="PT122S">02:02</time></button>
+      </div>
+    </aside>
+  </div>
+  <footer><span>微缩汴京 · 三维动画</span><span>BLENDER &nbsp;/&nbsp; EEVEE</span></footer>
+</main>
+</body>
+</html>
