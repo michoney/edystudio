@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>深圳湾 OPPO 总部 · OPPO HQ — Edy.AI.Studio</title>
+<meta name="description" content="一部 2 分 16 秒的三维建筑拆解短片。从塔楼之间的钢环桁架到塔冠上的曲面玻璃，探看深圳湾 OPPO 总部。">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--green:#91f7b9}
+body{margin:0;background:radial-gradient(ellipse at 70% 0,#13271f,transparent 62%),#050806;color:#edf5f0;font:16px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;min-height:100vh}
+main{width:min(92%,1280px, max(840px, calc((100svh - 192px) * 1.77778)));margin:auto;padding:24px 0}
+nav,header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+nav,small{font:12px/1.5 "Courier New",monospace;letter-spacing:.09em;color:var(--green)}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline}
+nav span{color:#97a59c}
+header{margin:20px 0 14px;align-items:baseline}
+h1{font-weight:550;font-size:clamp(22px,3vw,34px);line-height:1.3;letter-spacing:-.03em;margin:0}
+figure{margin:0;position:relative;border-radius:10px;overflow:hidden;background:#000;outline:1px solid #ffffff21;box-shadow:0 14px 60px #0006}
+video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain}
+button{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(50px,7vw,78px);aspect-ratio:1;border-radius:50%;background:#06100cbf;color:white;border:1px solid #ffffffa8;cursor:pointer;backdrop-filter:blur(10px)}
+button:hover,button:focus-visible{background:var(--green);color:black}
+button svg{width:50%;height:auto;vertical-align:middle}
+footer{margin-top:16px;color:#a1afa7;font-size:13px}
+footer a{color:var(--green)}
+@media(max-width:620px){header{display:grid;gap:6px}main{padding-top:18px}nav{font-size:11px}footer{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../../models.html#oppo-hq">← 3D MODELS</a><span>EDY.AI.STUDIO</span></nav>
+<header><h1>深圳湾 OPPO 总部</h1><small>OPPO HQ　/　3D FILM　·　02:16</small></header>
+<figure>
+<video controls playsinline preload="metadata" poster="cover.jpg" aria-label="深圳湾 OPPO 总部建筑拆解短片" src="oppo-hq-v96.mp4"></video>
+<button hidden aria-label="播放成片"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M8 3v26l21-13Z"/></svg></button>
+</figure>
+<footer><span>三维建筑拆解 · 结构与工艺为科普示意，仅供参考。</span><a href="oppo-hq-v96.mp4" download>下载 MP4 ↓</a></footer>
+</main>
+<script>
+const video = document.querySelector('video');
+const play = document.querySelector('button');
+play.hidden = false;
+play.onclick = () => video.play().catch(() => { play.hidden = true; });
+video.onplay = () => { play.hidden = true; };
+video.onended = () => { play.hidden = false; };
+</script>
+</body>
+</html>
