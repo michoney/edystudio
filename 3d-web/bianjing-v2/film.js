@@ -7,6 +7,11 @@
   const error = byId('fault');
   const chapters = [...document.querySelectorAll('#chapters button')];
   const playlist = 'media/film.m3u8';
+  const canUseNative = Boolean(video.canPlayType('application/vnd.apple.mpegurl'));
+  const canUseHls = Boolean(window.Hls && Hls.isSupported());
+  // Prefer the platform's HLS player on Apple devices.
+  let useNative = canUseNative && (!canUseHls || !window.MediaSource || /^Apple/.test(navigator.vendor));
+  let waitTimer;
   let player = null;
   let pending = null;
   let lastPosition = 0;
@@ -28,14 +33,39 @@
     byId('en').textContent = chapter.dataset.en;
   }
 
-  function failed() {
+  function clearWait() {
+    clearTimeout(waitTimer);
     loading.hidden = true;
-    error.hidden = false;
+    if (started) error.hidden = true;
+  }
+
+  function showWait() {
+    if (!started) return;
+    clearTimeout(waitTimer);
+    loading.hidden = false;
+    waitTimer = setTimeout(() => {
+      if (!started || video.paused || video.readyState >= 3) return;
+      loading.hidden = true;
+      error.querySelector('p').textContent = '仍在加载，可继续等待或重新加载';
+      error.hidden = false;
+    }, 14000);
+  }
+
+  function stopSource() {
     started = false;
+    clearWait();
     if (player) {
       player.destroy();
       player = null;
     }
+    video.removeAttribute('src');
+    video.load();
+  }
+
+  function failed() {
+    stopSource();
+    error.querySelector('p').textContent = '暂时无法载入影片';
+    error.hidden = false;
   }
 
   function play() {
@@ -57,20 +87,21 @@
   function start(seconds) {
     cover.hidden = true;
     error.hidden = true;
-    loading.hidden = false;
     lastPosition = seconds;
     pending = seconds;
     selectChapter(seconds);
     if (started) {
+      showWait();
       seek();
       play();
       return;
     }
     started = true;
-    if (video.canPlayType('application/vnd.apple.mpegurl')) {
+    showWait();
+    if (useNative) {
       video.src = playlist;
       play();
-    } else if (window.Hls && Hls.isSupported()) {
+    } else if (canUseHls) {
       const instance = new Hls({
         startPosition: seconds,
         maxBufferLength: 20,
@@ -98,14 +129,19 @@
     selectChapter(lastPosition);
   });
   video.addEventListener('waiting', () => {
-    if (!video.paused && error.hidden) loading.hidden = false;
+    if (!video.paused && error.hidden) showWait();
   });
   for (const event of ['playing', 'seeked', 'canplay', 'pause', 'ended']) {
-    video.addEventListener(event, () => { loading.hidden = true; });
+    video.addEventListener(event, clearWait);
   }
   video.addEventListener('error', () => { if (started && !player) failed(); });
   cover.addEventListener('click', () => start(0));
-  byId('retry').addEventListener('click', () => start(lastPosition));
+  byId('retry').addEventListener('click', () => {
+    const resume = pending ?? lastPosition;
+    if (started) stopSource();
+    if (canUseHls && canUseNative) useNative = !useNative;
+    start(resume);
+  });
   chapters.forEach(button => {
     button.addEventListener('click', () => {
       const seconds = Number(button.dataset.t);
