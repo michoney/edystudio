@@ -45,6 +45,24 @@
   .open { display:inline-block; margin-top:18px; color:var(--green); font:11px "Courier New",monospace; letter-spacing:.12em; }
   footer { margin-top:54px; padding-top:20px; border-top:1px solid rgba(255,255,255,.07); color:#59625e; font:11px "Courier New",monospace; }
   @media(max-width:720px){ .eyebrow{margin-top:68px}.grid{grid-template-columns:1fr;margin-top:42px}.card{min-height:340px;padding:22px}.shell{width:min(100% - 24px,1120px)} }
+
+  #films { margin-top:46px; scroll-margin-top:22px; }
+  .films-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:12px; margin-bottom:18px; }
+  .films-head h2 { margin:0; }
+  .film-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 16px; }
+  .film { margin:0; overflow:hidden; border-radius:16px; border:1px solid var(--line); background:#0b120f; }
+  .film:hover,.film:focus-within { border-color:rgba(145,247,185,.55); }
+  .film a,.film video { display:block; width:100%; aspect-ratio:16/9; position:relative; background:#000; }
+  .film a:focus-visible { outline:3px solid var(--green); outline-offset:-4px; }
+  .film img { display:block; width:100%; height:100%; object-fit:cover; }
+  .film a::before { content:""; position:absolute; bottom:14px; left:16px; width:44px; height:44px; border:1px solid #ffffff80; border-radius:50%; background:#07110bcc; }
+  .film a::after { content:""; position:absolute; bottom:29px; left:34px; border-left:13px solid white; border-top:8px solid transparent; border-bottom:8px solid transparent; }
+  .film a:hover::after { border-left-color:var(--green); }
+  .film figcaption { display:flex; align-items:center; justify-content:space-between; padding:16px 18px; gap:8px; }
+  .film strong { display:block; font-size:20px; line-height:1.35; font-weight:550; }
+  .film small { display:block; margin-top:4px; font-size:14px; color:#aabbb1; }
+  .film time { font:15px "Courier New",monospace; color:var(--green); }
+  @media(max-width:720px){ .film-list{grid-template-columns:1fr}.film figcaption{padding:14px}.film strong{font-size:18px} }
 </style>
 </head>
 <body>
@@ -53,6 +71,57 @@
   <div class="eyebrow">Applied Intelligence · Digital Twin</div>
   <h1>Model<br>Product Library</h1>
   <p class="intro">把 AI 模型从能力演示推进到真实场景。这里收录可交互、可验证、可继续部署的数字化产品原型。</p>
+  <section id="films" aria-labelledby="films-heading">
+    <header class="films-head">
+      <h2 id="films-heading">3D 光追短片</h2>
+      <span class="number">CG FILMS / BLENDER CYCLES</span>
+    </header>
+    <div class="film-list">
+      <figure class="film" id="film-rain-r6">
+        <a href="3d-web/films/rain-r6.mp4" aria-label="播放深圳湾雨战 · R6"><img src="3d-web/films/rain-r6.jpg" alt="" width="1104" height="621"></a>
+        <figcaption><div><strong>深圳湾雨战 · R6</strong><small>Shenzhen Bay Grand Prix</small></div><time datetime="PT30S">00:30</time></figcaption>
+      </figure>
+      <figure class="film" id="film-m1-m6">
+        <a href="3d-web/films/m1-m6.mp4" aria-label="播放Mac 芯片演进 · M1–M6"><img src="3d-web/films/m1-m6.jpg" alt="" width="1104" height="621"></a>
+        <figcaption><div><strong>Mac 芯片演进 · M1–M6</strong><small>Apple Silicon Evolution</small></div><time datetime="PT150S">02:30</time></figcaption>
+      </figure>
+      <figure class="film" id="film-gpu">
+        <a href="3d-web/films/gpu.mp4" aria-label="播放显卡光追拆解"><img src="3d-web/films/gpu.jpg" alt="" width="1104" height="621"></a>
+        <figcaption><div><strong>显卡光追拆解</strong><small>GPU Teardown · 无声</small></div><time datetime="PT10S">00:10</time></figcaption>
+      </figure>
+      <figure class="film" id="film-cpu">
+        <a href="3d-web/films/cpu.mp4" aria-label="播放CPU 先进封装"><img src="3d-web/films/cpu.jpg" alt="" width="1104" height="621"></a>
+        <figcaption><div><strong>CPU 先进封装</strong><small>Advanced CPU Packaging</small></div><time datetime="PT36S">00:36</time></figcaption>
+      </figure>
+    </div>
+  </section>
+  <script>
+    // Keep each poster usable as a direct movie link without JavaScript.
+    document.querySelectorAll('#films .film a').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const video = document.createElement('video');
+        video.controls = true;
+        video.playsInline = true;
+        video.poster = link.querySelector('img').src;
+        video.setAttribute('aria-label', link.getAttribute('aria-label'));
+        video.addEventListener('play', () => {
+          document.querySelectorAll('#films video').forEach(other => {
+            if (other !== video) other.pause();
+          });
+        });
+        video.addEventListener('error', () => {
+          video.replaceWith(link);
+          link.querySelector('img').alt = '视频加载失败，点击重试';
+        });
+        link.replaceWith(video);
+        video.src = link.href;
+        video.focus({preventScroll:true});
+        video.play().catch(() => {}); // Native controls remain available if autoplay is blocked.
+      });
+    });
+  </script>
   <section class="grid" aria-label="模型产品">
     <a class="card" id="oppo-hq" href="3d-web/oppo-hq/">
       <div class="visual" style="background:linear-gradient(to bottom,transparent 18%,rgba(5,10,9,.2) 35%,#060b09 86%),url('3d-web/oppo-hq/cover.jpg') center top/cover no-repeat"></div>
